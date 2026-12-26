@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUMMY CHALENGE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071d16;color:white;font-family:Arial;text-align:center}
+header{padding:25px;background:#0d3828;color:#ffd76a}
+h1{margin:0;font-size:30px}
+.container{padding:20px}
+.card{background:white;color:#111;border-radius:10px;padding:15px;width:65px;font-size:22px;font-weight:bold;display:inline-block;margin:5px}
+button{background:#e9b949;color:#14251b;border:0;border-radius:9px;padding:14px 22px;font-size:16px;font-weight:bold;margin:8px}
+input{padding:13px;border-radius:8px;border:0;width:85%;max-width:300px;margin:8px}
+.panel{background:#104632;border-radius:15px;padding:20px;margin:15px auto;max-width:450px}
+</style>
+</head>
+<body>
+<header>
+<h1>♠ RUMMY CHALENGE ♥</h1>
+<p>3 Players • 6 Rounds</p>
+</header>
+<div class="container">
+<div class="panel">
+<h2>Welcome Player!</h2>
+<input id="player" placeholder="Enter Your Name">
+<br>
+<button onclick="createRoom()">CREATE ROOM</button>
+<br>
+<input id="room" placeholder="Enter Room Code">
+<br>
+<button onclick="joinRoom()">JOIN ROOM</button>
+<p id="message"></p>
+</div>
+</div>
+<script>
+function createRoom(){
+let code=Math.random().toString(36).substring(2,8).toUpperCase();
+document.getElementById('message').innerText="Room Created: "+code;
+}
+function joinRoom(){
+let code=document.getElementById('room').value.trim();
+document.getElementById('message').innerText=code?"Room Code: "+code:"Enter Room Code";
+}
+</script>
+</body>
+</html>
